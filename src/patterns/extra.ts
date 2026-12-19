@@ -7,7 +7,7 @@ export const EXTRA_PATTERNS: Pattern[] = [
   {
     id: 'pot-holder',
     name: 'Quilted pot holder',
-    category: 'Home',
+    category: 'Kitchen',
     difficulty: 1,
     time: '45 min',
     summary: 'A heat-resistant square pot holder with a hanging loop.',
@@ -46,7 +46,7 @@ export const EXTRA_PATTERNS: Pattern[] = [
   {
     id: 'baby-blanket',
     name: 'Baby blanket',
-    category: 'Home',
+    category: 'Baby & kids',
     difficulty: 1,
     time: '1.5 hours',
     summary: 'A soft two-layer blanket: cotton front, cosy fleece or minky back.',
@@ -175,7 +175,7 @@ export const EXTRA_PATTERNS: Pattern[] = [
   {
     id: 'pencil-roll',
     name: 'Pencil roll',
-    category: 'Bags',
+    category: 'Baby & kids',
     difficulty: 2,
     time: '1 hour',
     summary: 'Roll-up case with a pocket for each pencil, tied with a ribbon.',

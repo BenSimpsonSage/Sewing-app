@@ -7,6 +7,7 @@ import type { Units } from './lib/units'
 import type { Look } from './lib/colors'
 import type { SizeChoice } from './lib/sizes'
 import { useStoredState } from './lib/useStoredState'
+import { useAutoUpdate } from './lib/useAutoUpdate'
 import { HomeScreen } from './screens/HomeScreen'
 import { PatternScreen } from './screens/PatternScreen'
 import { SavedScreen } from './screens/SavedScreen'
@@ -56,6 +57,8 @@ function App() {
   const [have, setHave] = useStoredState<number | null>('fabricHave', null)
   const [looks, setLooks] = useStoredState<Record<string, Look>>('looks', {})
   const [progress, setProgress] = useStoredState<Record<string, number[]>>('progress', {})
+
+  useAutoUpdate(openId === null)
 
   const lookFor = (id: string) => looks[id] ?? META[id].look
   const shared = { units, measurements, size, setSize, fabricWidth, setFabricWidth }

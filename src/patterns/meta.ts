@@ -34,6 +34,14 @@ export const META: Record<string, PatternMeta> = {
   'half-apron': { look: look(C.Mustard, 'stripe'), needle: 'Universal 90/14', skills: ['Waistband', 'Ties', 'Edgestitching'] },
   scrunchie: { look: look(C.Lilac), needle: 'Universal 80/11', skills: ['Sewing a tube', 'Threading elastic'] },
   'infinity-scarf': { look: look(C.Rust, 'stripe'), needle: 'Ballpoint 80/11 for jersey', skills: ['Sewing a tube', 'Joining a loop'] },
+  coasters: { look: look(C.Terracotta, 'gingham'), needle: 'Universal 90/14', skills: ['Turning through', 'Topstitching'] },
+  tablecloth: { look: look(C.Sky, 'gingham'), needle: 'Universal 80/11', skills: ['Double-fold hem', 'Neat corners'] },
+  'table-runner': { look: look(C.Forest, 'stripe'), needle: 'Universal 80/11', skills: ['Turning through', 'Topstitching'] },
+  curtains: { look: look(C.Sage, 'floral'), needle: 'Universal 80/11', skills: ['Deep double hems', 'Rod pocket'] },
+  'bento-bag': { look: look(C.Navy, 'dots'), needle: 'Universal 80/11', skills: ['Double-fold hem', 'Folded construction'] },
+  'key-fob': { look: look(C.Teal, 'floral'), needle: 'Universal 90/14', skills: ['Fusing interfacing', 'Attaching a clip'] },
+  'book-cover': { look: look(C.Lilac, 'floral'), needle: 'Universal 80/11', skills: ['Turning through', 'Edgestitching'] },
+  'burp-cloth': { look: look(C.Blush, 'dots', C.Cream), trimLabel: 'Backing', needle: 'Universal 90/14', skills: ['Sewing towelling', 'Turning through'] },
 }
 
 /** Tools every pattern needs, alongside the needle above. */

@@ -5,7 +5,8 @@ const FRACTIONS = ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞']
 /** Format a length in cm: to the nearest 0.5 cm, or nearest ⅛ inch. */
 export function formatLength(cm: number, units: Units): string {
   if (units === 'cm') {
-    return `${Math.round(cm * 2) / 2} cm`
+    const step = cm < 2 ? 20 : 2 // small hems need finer steps: 0.75 cm, not 1 cm
+    return `${Math.round(cm * step) / step} cm`
   }
   const eighths = Math.round((cm / 2.54) * 8)
   const whole = Math.floor(eighths / 8)

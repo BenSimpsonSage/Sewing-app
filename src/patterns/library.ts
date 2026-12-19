@@ -1,6 +1,7 @@
 import type { Pattern } from './types'
 import { MORE_PATTERNS } from './more.ts'
 import { EXTRA_PATTERNS } from './extra.ts'
+import { SIMPLE_PATTERNS } from './simple.ts'
 
 // Seam allowance used on every seam unless a pattern says otherwise (≈ 5/8").
 const SA = 1.5
@@ -56,7 +57,7 @@ const BASE_PATTERNS: Pattern[] = [
   {
     id: 'napkins',
     name: 'Cloth napkins',
-    category: 'Home',
+    category: 'Kitchen',
     difficulty: 1,
     time: '20 min each',
     summary: 'Square napkins with a neat double-fold hem and mitred corners.',
@@ -315,10 +316,10 @@ const BASE_PATTERNS: Pattern[] = [
   },
 ]
 
-export const CATEGORIES = ['Home', 'Bags', 'Clothing', 'Accessories'] as const
+export const CATEGORIES = ['Home', 'Kitchen', 'Bags', 'Clothing', 'Accessories', 'Baby & kids'] as const
 export const DIFFICULTY = ['', 'Beginner', 'Easy', 'Intermediate'] as const
 
 /** Every pattern, grouped by category, easiest first. */
-export const PATTERNS: Pattern[] = [...BASE_PATTERNS, ...MORE_PATTERNS, ...EXTRA_PATTERNS].sort(
+export const PATTERNS: Pattern[] = [...BASE_PATTERNS, ...MORE_PATTERNS, ...EXTRA_PATTERNS, ...SIMPLE_PATTERNS].sort(
   (a, b) => CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category) || a.difficulty - b.difficulty,
 )

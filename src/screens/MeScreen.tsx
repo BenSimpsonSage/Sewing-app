@@ -53,8 +53,9 @@ export function MeScreen({ units, setUnits, measurements, setMeasurements }: Pro
         <h3>About these patterns</h3>
         <p className="hint">
           Every pattern is drafted from your measurements using standard dressmaking arithmetic: rectangles, circles
-          and fixed seam allowances. Nothing is AI-generated. The pictures are drawings made in code, and the
-          Sizes tab of each pattern shows how every number is worked out.
+          and fixed seam allowances. The patterns and
+          drawings were made with the help of AI and have not been test-sewn, so check the sums on the Sizes tab and
+          try a scrap version first.
         </p>
       </section>
     </div>

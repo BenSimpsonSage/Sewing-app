@@ -7,7 +7,7 @@ export const MORE_PATTERNS: Pattern[] = [
   {
     id: 'tea-towel',
     name: 'Tea towel',
-    category: 'Home',
+    category: 'Kitchen',
     difficulty: 1,
     time: '30 min',
     summary: 'A hemmed kitchen towel with a hanging loop.',
@@ -75,7 +75,7 @@ export const MORE_PATTERNS: Pattern[] = [
   {
     id: 'placemats',
     name: 'Lined placemats',
-    category: 'Home',
+    category: 'Kitchen',
     difficulty: 1,
     time: '30 min each',
     summary: 'Reversible placemats, turned through and topstitched shut.',

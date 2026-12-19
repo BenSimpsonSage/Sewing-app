@@ -400,6 +400,115 @@ export const DRAWINGS: Record<string, Drawing> = {
     ),
   },
 
+  // ───────── Simple makes ─────────
+  coasters: {
+    label: 'Coasters with a mug',
+    draw: ({ f, st }) => (
+      <>
+        <rect x={22} y={92} width={78} height={78} rx={6} fill={f} {...LINE} />
+        <rect x={28} y={98} width={66} height={66} rx={4} fill="none" stroke={st} strokeDasharray="3 2.5" />
+        <rect x={88} y={66} width={92} height={92} rx={6} fill={f} {...LINE} />
+        <rect x={94} y={72} width={80} height={80} rx={4} fill="none" stroke={st} strokeDasharray="3 2.5" />
+        <path d="M158 102 L172 94" stroke="#f1eee8" strokeWidth={9} strokeLinecap="round" />
+        <circle cx={134} cy={112} r={29} fill="#fbfaf8" stroke="rgba(0,0,0,.15)" />
+        <circle cx={134} cy={112} r={23} fill="#6f4a33" />
+      </>
+    ),
+  },
+  tablecloth: {
+    label: 'Tablecloth on a table',
+    draw: ({ f, st }) => (
+      <>
+        <path d="M32 120 L32 176 M168 120 L168 176" stroke="#8d6e53" strokeWidth={8} strokeLinecap="round" />
+        <path d="M42 62 L158 62 L184 92 L16 92Z" fill={f} {...LINE} />
+        <path d="M16 92 L184 92 L188 140 Q172 132 156 140 Q138 148 120 140 Q100 132 80 140 Q62 148 44 140 Q28 132 12 140Z" fill={f} {...LINE} />
+        <Shade d="M16 92 L184 92 L188 140 Q172 132 156 140 Q138 148 120 140 Q100 132 80 140 Q62 148 44 140 Q28 132 12 140Z" />
+        <Stitch d="M15 132 Q28 125 44 133 Q62 141 80 133 Q100 125 120 133 Q138 141 156 133 Q172 125 185 132" st={st} />
+      </>
+    ),
+  },
+  'table-runner': {
+    label: 'Table runner on a table',
+    draw: ({ f, st }) => (
+      <>
+        <path d="M30 96 L32 176 M170 96 L168 176" stroke="#8d6e53" strokeWidth={8} strokeLinecap="round" />
+        <path d="M42 62 L158 62 L188 92 L12 92Z" fill="#b58d68" {...LINE} />
+        <rect x={12} y={92} width={176} height={9} fill="#8d6e53" />
+        <path d="M80 62 L120 62 L130 92 L130 148 L70 148 L70 92Z" fill={f} {...LINE} />
+        <Shade d="M70 92 L130 92 L130 148 L70 148Z" />
+        <Stitch d="M75 92 L75 143 L125 143 L125 92" st={st} />
+      </>
+    ),
+  },
+  curtains: {
+    label: 'Pair of curtains',
+    ground: false,
+    draw: ({ f, st }) => (
+      <>
+        <rect x={52} y={44} width={96} height={106} fill="#dcebf3" stroke="#f7f5f1" strokeWidth={6} />
+        <path d="M100 44 L100 150 M52 97 L148 97" stroke="#f7f5f1" strokeWidth={4} />
+        <path d="M12 34 L188 34" stroke="#8a847c" strokeWidth={5} strokeLinecap="round" />
+        {[22, 122].map((x) => (
+          <g key={x}>
+            <rect x={x} y={27} width={56} height={148} rx={2} fill={f} {...LINE} />
+            <Crease d={`M${x + 10} 44 V172 M${x + 23} 44 V172 M${x + 36} 44 V172 M${x + 48} 44 V172`} w={3} />
+            <Stitch d={`M${x} 41 H${x + 56} M${x} 160 H${x + 56}`} st={st} />
+          </g>
+        ))}
+      </>
+    ),
+  },
+  'bento-bag': {
+    label: 'Knotted bento bag',
+    draw: ({ f, st }) => (
+      <>
+        <path d="M98 62 Q70 50 50 24 Q88 24 106 58Z" fill={f} {...LINE} />
+        <path d="M102 62 Q130 50 150 24 Q112 24 94 58Z" fill={f} {...LINE} />
+        <path d="M94 66 Q42 92 34 136 Q36 176 100 176 Q164 176 166 136 Q158 92 106 66Z" fill={f} {...LINE} />
+        <Shade d="M106 66 Q158 92 166 136 Q130 120 100 72Z" />
+        <Stitch d="M101 78 Q128 120 161 136" st={st} />
+        <Crease d="M92 76 Q72 100 62 128 M98 78 Q90 104 88 130" />
+        <rect x={86} y={52} width={28} height={20} rx={9} fill={f} {...LINE} />
+      </>
+    ),
+  },
+  'key-fob': {
+    label: 'Key fob',
+    draw: ({ f, st }) => (
+      <>
+        <path d="M100 116 C40 76 64 26 100 26 C136 26 160 76 100 116" fill="none" stroke="rgba(0,0,0,.22)" strokeWidth={20} />
+        <path d="M100 116 C40 76 64 26 100 26 C136 26 160 76 100 116" fill="none" stroke={f} strokeWidth={18} />
+        <rect x={88} y={100} width={24} height={22} rx={3} fill={f} {...LINE} />
+        <Stitch d="M90 113 H110 M90 117 H110" st={st} />
+        <rect x={86} y={121} width={28} height={8} rx={3} fill="#c4c6cc" stroke="rgba(0,0,0,.3)" />
+        <path d="M100 130 V136 Q88 138 88 150 Q88 162 100 162 Q112 162 112 150 V143" fill="none" stroke="#b3b6bd" strokeWidth={5} strokeLinecap="round" />
+      </>
+    ),
+  },
+  'book-cover': {
+    label: 'Book in a fabric cover',
+    draw: ({ f, st }) => (
+      <>
+        <rect x={50} y={36} width={110} height={140} rx={3} fill="#f4efe4" stroke="rgba(0,0,0,.25)" />
+        <rect x={42} y={28} width={112} height={142} rx={5} fill={f} {...LINE} />
+        <Shade d="M42 33 Q42 28 47 28 H56 V170 H47 Q42 170 42 165Z" o={0.18} />
+        <Light d="M62 34 H104 L62 110Z" o={0.12} />
+        <Stitch d="M60 33 H149 V165 H60" st={st} />
+      </>
+    ),
+  },
+  'burp-cloth': {
+    label: 'Folded burp cloth',
+    draw: ({ f, t, st }) => (
+      <>
+        <rect x={50} y={34} width={104} height={142} rx={8} fill={t} {...LINE} />
+        <path d="M54 30 H112 L148 66 V164 Q148 172 140 172 H54 Q46 172 46 164 V38 Q46 30 54 30Z" fill={f} {...LINE} />
+        <path d="M112 30 L148 66 H112Z" fill={t} {...LINE} />
+        <Stitch d="M110 36 H52 V166 H142 V70" st={st} />
+      </>
+    ),
+  },
+
   // ───────── Accessories ─────────
   scrunchie: {
     label: 'Scrunchie',

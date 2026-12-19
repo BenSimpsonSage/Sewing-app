@@ -39,7 +39,7 @@ export interface PatternResult {
   warnings?: string[]
 }
 
-export type Category = 'Home' | 'Bags' | 'Clothing' | 'Accessories'
+export type Category = 'Home' | 'Kitchen' | 'Bags' | 'Clothing' | 'Accessories' | 'Baby & kids'
 
 export interface Pattern {
   id: string
